@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "nicoverde.house - static site with a build step that prerenders the client-hydrated {{ }} templates into real HTML for crawlers/agents",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prerender.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicov3rde/portfolio-site.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nicov3rde/portfolio-site/issues"
+  },
+  "homepage": "https://github.com/nicov3rde/portfolio-site#readme",
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

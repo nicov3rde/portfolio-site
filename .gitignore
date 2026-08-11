@@ -11,6 +11,9 @@ $RECYCLE.BIN/
 *.swp
 *.swo
 
+# Node / build tooling
+node_modules/
+
 # Vercel
 .vercel
 
