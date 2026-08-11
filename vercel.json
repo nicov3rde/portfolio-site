@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "echo \"skip build: dist/ is prebuilt locally (npm run build) and committed\"",
   "installCommand": "echo \"skip install: dist/ is prebuilt locally (npm run build) and committed\"",
   "outputDirectory": "dist"
 }
