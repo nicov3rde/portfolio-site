@@ -813,43 +813,13 @@
         
         
 <a href="/resume.pdf" download="Nico-Verde-Resume.pdf" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 16px 32px; border: 1px solid #00cc00; color: #00cc00; text-align: center">Resume</a><a href="Gallery.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Gallery</a><a href="Writing.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Writing</a></div>
-    </div></section><section id="campaigns" style="padding: 40px clamp(20px,4vw,64px) 120px; padding-bottom: 0px">
-    <div style="max-width:760px;margin:0 auto;text-align:center">
-      <h2 style="font-size: 40px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(0,204,0,0.6); margin: 0 0 80px; font-weight: 600">Recent Campaigns</h2>
-
-      <sc-for list="{{ campaigns }}" as="camp" hint-placeholder-count="3">
-        <a href="{{ camp.href }}" target="{{ camp.hrefTarget }}" style="display:flex;gap:36px;align-items:center;text-align:left;text-decoration:none;color:inherit;margin-bottom:90px;flex-wrap:wrap;justify-content:center">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex-shrink:0;width:min(200px,60vw)">
-            <sc-for list="{{ camp.thumbs }}" as="thumb" hint-placeholder-count="1">
-              <div style="width:100%">
-                <image-slot id="{{ thumb.id }}" src="{{ thumb.src }}" style="width:100%;aspect-ratio:3/4" shape="rect" placeholder="{{ thumb.placeholder }}" fit="{{ thumb.fit }}"></image-slot>
-              </div>
-            </sc-for>
-          </div>
-          <div style="max-width:420px;flex:1;min-width:220px">
-            <sc-if value="{{ camp.award }}" hint-placeholder-val="{{ false }}">
-              <span style="display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.2rem,2.6vw,1.6rem);color:#00cc00;letter-spacing:0.04em;margin-bottom:10px">★ {{ camp.award }}</span>
-            </sc-if>
-            <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#00cc00;display:block;margin-bottom:8px">{{ camp.type }}</span>
-            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.6vw,2.4rem);text-transform:uppercase;margin:0 0 8px;color:#f2f2f0;line-height:1">{{ camp.title }}</h3>
-            <p style="font-size:13px;color:rgba(242,242,240,0.45);margin:0 0 12px">{{ camp.role }}</p>
-            <p style="font-size:14px;line-height:1.6;color:rgba(242,242,240,0.6);margin:0 0 12px">{{ camp.blurb }}</p>
-            <span style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.25)">{{ camp.date }}</span>
-          </div>
-        </a>
-      </sc-for>
-    </div>
-  </section>
-
-  <div style="text-align:center;padding:0 clamp(20px,4vw,64px) 60px">
-    <a href="Campaigns-Coming-Soon.html" style="display:inline-block;padding:15px 8px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.4);font-weight:600" style-hover="color:#00cc00">More campaigns coming soon &#8594;</a>
-  </div>
+    </div></section>
 
   <!-- CONTENT MADE -->
   <section id="content" style="padding: 100px clamp(20px,4vw,64px); background: #0f0f0f; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; padding-top: 56px; padding-bottom: 56px">
     <div style="max-width:1300px;margin:0 auto">
       <p style="font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,204,0,0.6);margin:0 0 14px;font-weight:600">Content I've Made</p>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 40px;color:#f2f2f0">Long-Form, Short-Form, All Of It</h2>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 40px;color:#f2f2f0">Short-Form, Long-Form, All Of It</h2>
 
       <sc-for list="{{ contentCategories }}" as="cat" hint-placeholder-count="7">
         <div style="margin-bottom:56px">
@@ -894,6 +864,44 @@
       </sc-for>
     </div>
   </section>
+<section id="campaigns" style="padding: 40px clamp(20px,4vw,64px) 120px; padding-bottom: 0px">
+    <div style="max-width:760px;margin:0 auto;text-align:center">
+      <h2 style="font-size: 40px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(0,204,0,0.6); margin: 0 0 80px; font-weight: 600">Recent Campaigns</h2>
+
+      <sc-for list="{{ campaigns }}" as="camp" hint-placeholder-count="3">
+        <a href="{{ camp.href }}" target="{{ camp.hrefTarget }}" style="display:flex;gap:36px;align-items:center;text-align:left;text-decoration:none;color:inherit;margin-bottom:90px;flex-wrap:wrap;justify-content:center">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex-shrink:0;width:min(200px,60vw)">
+            <sc-for list="{{ camp.thumbs }}" as="thumb" hint-placeholder-count="1">
+              <div style="width:100%">
+                <image-slot id="{{ thumb.id }}" src="{{ thumb.src }}" style="width:100%;aspect-ratio:3/4" shape="rect" placeholder="{{ thumb.placeholder }}" fit="{{ thumb.fit }}"></image-slot>
+              </div>
+            </sc-for>
+            <sc-if value="{{ camp.hasAvatar }}" hint-placeholder-val="{{ false }}">
+              <div style="width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center">
+                <div style="width:min(170px,52vw);aspect-ratio:1/1;border-radius:50%;background:#7cb73f;border:4px solid #ffffff;overflow:hidden;display:flex;align-items:center;justify-content:center">
+                  <img src="{{ camp.avatar.src }}" alt="{{ camp.avatar.alt }}" style="width:100%;height:100%;object-fit:contain;padding:15%;box-sizing:border-box;display:block">
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="max-width:420px;flex:1;min-width:220px">
+            <sc-if value="{{ camp.award }}" hint-placeholder-val="{{ false }}">
+              <span style="display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.2rem,2.6vw,1.6rem);color:#00cc00;letter-spacing:0.04em;margin-bottom:10px">★ {{ camp.award }}</span>
+            </sc-if>
+            <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#00cc00;display:block;margin-bottom:8px">{{ camp.type }}</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.6vw,2.4rem);text-transform:uppercase;margin:0 0 8px;color:#f2f2f0;line-height:1">{{ camp.title }}</h3>
+            <p style="font-size:13px;color:rgba(242,242,240,0.45);margin:0 0 12px">{{ camp.role }}</p>
+            <p style="font-size:14px;line-height:1.6;color:rgba(242,242,240,0.6);margin:0 0 12px">{{ camp.blurb }}</p>
+            <span style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.25)">{{ camp.date }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="text-align:center;padding:0 clamp(20px,4vw,64px) 60px">
+    <a href="Campaigns-Coming-Soon.html" style="display:inline-block;padding:15px 8px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.4);font-weight:600" style-hover="color:#00cc00">More campaigns coming soon &#8594;</a>
+  </div>
 
   <!-- SKILLS -->
   <section id="skills" style="padding:100px clamp(20px,4vw,64px)">
@@ -940,9 +948,9 @@
         </div>
         <div>
           <div style="display:flex;flex-direction:column;gap:16px;color:#c9c9c7;font-size:15px;line-height:1.7">
-            <p style="margin:0;color:#f2f2f0;font-size:16px">I'm Nico Verde, the founder of Verde House Productions and a senior at Georgia State University studying Marketing with a minor in Art and Design (3.8 GPA).</p>
+            <p style="margin:0;color:#f2f2f0;font-size:16px">I'm Nico Verde, the founder of Verde House Productions. I have a Marketing BBA with a minor in Art from Georgia State University (December 2026).</p>
             <p style="margin:0">I've been making content for over 10 years. I direct, shoot, edit, and market, end to end. Whether it's a brand campaign, an event promo, or a short film, I bring the full creative vision and the strategy to back it up.</p>
-            <p style="margin:0">I've generated 10M+ views as an independent creator, led a marketing team that grew submissions 507% as Director of External Affairs for The Underground Journal, and built and pitched an AI app that won 1st place at HackLanta 2026. I write for Signal, GSU's student newspaper, and I shoot for brands, artists, and events across Atlanta and New York.</p>
+            <p style="margin:0">I've generated 15M+ views as an independent creator, led a marketing team that grew submissions 507% as Director of External Affairs for The Underground Journal, and built and pitched an AI app that won 1st place at HackLanta 2026. I wrote for Signal, GSU's student newspaper, and I shoot for brands, artists, and events across Atlanta and New York.</p>
             <p style="margin:0">Verde House Productions is the umbrella for all of it: video, photo, short-form, AI content, and campaigns. If you need it made and marketed, this is the house.</p>
             <p style="margin:0">Currently available for freelance, get in touch below.</p>
           </div>
@@ -1034,8 +1042,8 @@ class Component extends DCLogic {
 
   skillGroups = [
     { category: "Technical", rows: [
-      { label: "Languages", value: "Python, C, C++, Java, SQL (MySQL, PostgreSQL), C#, Bash, JavaScript" },
-      { label: "Tools & Cloud", value: "Docker, AWS, EC2, DynamoDB, Lambda, IAM, API Gateway, Weights & Biases, Hugging Face, MongoDB" },
+      { label: "Languages", value: "Python, C, C++, Java, SQL, C#" },
+      { label: "Tools & Cloud", value: "Docker, AWS, API Gateway, Weights & Biases, Hugging Face" },
     ]},
     { category: "Data & AI", rows: [
       { label: "Analytics & Statistics", value: "SPSS, Excel, Google Analytics, SEO Tools" },
@@ -1056,13 +1064,18 @@ class Component extends DCLogic {
   ];
 
   stats = [
-    { value: "10M+", label: "Organic Views" },
+    { value: "15M+", label: "Organic Views" },
     { value: "507%", label: "Growth Driven" },
     { value: "1st", label: "Place, HackLanta 2026" },
     { value: "10 Yrs", label: "Making Content" },
   ];
 
   campaigns = [
+    { title: "Kowalski-bot", type: "Product", role: "Founder", date: "2026", award: null,
+      blurb: "An AI video agent on Telegram. He finds what's already working in your niche, writes the script, and edits your footage. I built the product, the brand and the go-to-market.",
+      href: "Kowalski.html", hrefTarget: "", hasLink: true,
+      thumbs: [], hasAvatar: true,
+      avatar: { src: "public/kowalski/kowalski-mascot.jpg", alt: "Kowalski-bot mascot, a penguin wearing headphones" } },
     { title: "Verde House", type: "Event Launch", role: "Creative Director", date: "Apr 2026", award: null,
       blurb: "A house-party boiler-room experience: creative direction, promotion, and production, solo, over two months.",
       href: "Verde-House.html", hrefTarget: "", hasLink: true,
@@ -1080,33 +1093,10 @@ class Component extends DCLogic {
   ];
 
   contentCategories = [
-    { label: "Long-Form", sub: "YouTube", aspect: "16/9", minWidth: 260, scroll: true, slots: [
-      { id: "c-lf-1", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/aAQirNg2aK4?si=mUE1cFsm633HHPSE", title: "" },
-      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "" },
-      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "" },
-      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "" },
-      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "" },
-      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "" },
-    ]},
-    { label: "Short-Form: Best Performing", sub: "Comedy", aspect: "9/16", minWidth: 340, scroll: true, slots: [
-      { id: "c-sf-comedy-1", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DFtEYEzSc2G/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-      { id: "c-sf-comedy-2", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DLxclPXuaCv/?hl=en" },
-      { id: "c-sf-comedy-3", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVSUxrdjo1H/?hl=en" },
-      { id: "c-sf-comedy-4", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVQ9kOMDnZZ/?hl=en" },
-      { id: "c-sf-comedy-5", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVHgfu5Dk9P/?hl=en" },
-      { id: "c-sf-comedy-6", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVMmhupDstd/?hl=en" },
-      { id: "c-sf-comedy-7", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DUbKeuDDvp_/?hl=en" },
-      { id: "c-sf-comedy-8", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DOjH_rsDjqs/?hl=en" },
-    ]},
-    { label: "Short-Form: Brand Edits", sub: "Edited for the brand's own account, not mine", aspect: "9/16", minWidth: 340, scroll: true, slots: [
-      { id: "c-sf-brand-1", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DWSSR7CCVFK/?hl=en" },
-      { id: "c-sf-brand-2", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DO_pFbijhhf/?hl=en" },
-      { id: "c-sf-brand-3", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DVOoZEHjp6_/?hl=en" },
-      { id: "c-sf-brand-4", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DIbniZUONpv/?hl=en" },
-      { id: "c-sf-brand-5", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DDIMUCKRzrx/?hl=en" },
-      { id: "c-sf-brand-6", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" },
-    ]},
     { label: "Short-Form: Brand Collaborations", sub: "Posted on my account, made with a brand", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+      { id: "c-sf-collab-12", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DflPiL8il4y/?hl=en" },
+      { id: "c-sf-collab-13", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DeDsx4dOJUG/?hl=en" },
+      { id: "c-sf-collab-14", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DcE32NZCTC7/?hl=en" },
       { id: "c-sf-collab-1", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DN1K2BiYtLW/?hl=en" },
       { id: "c-sf-collab-2", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DKxZm6mSb7s/?hl=en" },
       { id: "c-sf-collab-3", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DVJR5ZOjqBZ/?hl=en" },
@@ -1119,10 +1109,39 @@ class Component extends DCLogic {
       { id: "c-sf-collab-10", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DU_cFQ_jvCd/?hl=en" },
       { id: "c-sf-collab-11", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DU3V4ODDl1h/?hl=en" },
     ]},
+    { label: "Short-Form: Brand Edits", sub: "Edited for the brand's own account, not mine", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+      { id: "c-sf-brand-1", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DWSSR7CCVFK/?hl=en" },
+      { id: "c-sf-brand-2", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DO_pFbijhhf/?hl=en" },
+      { id: "c-sf-brand-3", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DVOoZEHjp6_/?hl=en" },
+      { id: "c-sf-brand-4", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DIbniZUONpv/?hl=en" },
+      { id: "c-sf-brand-5", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DDIMUCKRzrx/?hl=en" },
+      { id: "c-sf-brand-6", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" },
+    ]},
     { label: "Paid Ads", sub: "", aspect: "9/16", minWidth: 340, scroll: true, slots: [
       { id: "c-sf-paid-1", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DWudTVajhsS/?hl=en" },
       { id: "c-sf-paid-2", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DXATG4Rgmlm/?hl=en" },
       { id: "c-sf-paid-3", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DVwsUKlDjC7/?hl=en" },
+    ]},
+    { label: "Short-Form: Best Performing", sub: "Comedy", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+      { id: "c-sf-comedy-9", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/Dbj6yXPuBc1/?hl=en" },
+      { id: "c-sf-comedy-10", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/Db7Hs9TOqYx/?hl=en" },
+      { id: "c-sf-comedy-11", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DcP01BZO824/?hl=en" },
+      { id: "c-sf-comedy-1", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DFtEYEzSc2G/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+      { id: "c-sf-comedy-2", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DLxclPXuaCv/?hl=en" },
+      { id: "c-sf-comedy-3", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVSUxrdjo1H/?hl=en" },
+      { id: "c-sf-comedy-4", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVQ9kOMDnZZ/?hl=en" },
+      { id: "c-sf-comedy-5", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVHgfu5Dk9P/?hl=en" },
+      { id: "c-sf-comedy-6", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVMmhupDstd/?hl=en" },
+      { id: "c-sf-comedy-7", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DUbKeuDDvp_/?hl=en" },
+      { id: "c-sf-comedy-8", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DOjH_rsDjqs/?hl=en" },
+    ]},
+    { label: "Long-Form", sub: "YouTube", aspect: "16/9", minWidth: 260, scroll: true, slots: [
+      { id: "c-lf-1", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/aAQirNg2aK4?si=mUE1cFsm633HHPSE", title: "" },
+      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "" },
+      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "" },
+      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "" },
+      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "" },
+      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "" },
     ]},
   ];
 
