@@ -849,7 +849,7 @@
   <section id="content" style="padding: 100px clamp(20px,4vw,64px); background: #0f0f0f; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; padding-top: 56px; padding-bottom: 56px">
     <div style="max-width:1300px;margin:0 auto">
       <p style="font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,204,0,0.6);margin:0 0 14px;font-weight:600">Content I've Made</p>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 40px;color:#f2f2f0">Long-Form, Short-Form, All Of It</h2>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 40px;color:#f2f2f0">Short-Form, Long-Form, All Of It</h2>
 
       <sc-for list="{{ contentCategories }}" as="cat" hint-placeholder-count="7">
         <div style="margin-bottom:56px">
@@ -940,9 +940,9 @@
         </div>
         <div>
           <div style="display:flex;flex-direction:column;gap:16px;color:#c9c9c7;font-size:15px;line-height:1.7">
-            <p style="margin:0;color:#f2f2f0;font-size:16px">I'm Nico Verde, the founder of Verde House Productions and a senior at Georgia State University studying Marketing with a minor in Art and Design (3.8 GPA).</p>
+            <p style="margin:0;color:#f2f2f0;font-size:16px">I'm Nico Verde, the founder of Verde House Productions. I have a Marketing BBA with a minor in Art from Georgia State University (December 2026).</p>
             <p style="margin:0">I've been making content for over 10 years. I direct, shoot, edit, and market, end to end. Whether it's a brand campaign, an event promo, or a short film, I bring the full creative vision and the strategy to back it up.</p>
-            <p style="margin:0">I've generated 10M+ views as an independent creator, led a marketing team that grew submissions 507% as Director of External Affairs for The Underground Journal, and built and pitched an AI app that won 1st place at HackLanta 2026. I write for Signal, GSU's student newspaper, and I shoot for brands, artists, and events across Atlanta and New York.</p>
+            <p style="margin:0">I've generated 15M+ views as an independent creator, led a marketing team that grew submissions 507% as Director of External Affairs for The Underground Journal, and built and pitched an AI app that won 1st place at HackLanta 2026. I write for Signal, GSU's student newspaper, and I shoot for brands, artists, and events across Atlanta and New York.</p>
             <p style="margin:0">Verde House Productions is the umbrella for all of it: video, photo, short-form, AI content, and campaigns. If you need it made and marketed, this is the house.</p>
             <p style="margin:0">Currently available for freelance, get in touch below.</p>
           </div>
@@ -1056,13 +1056,17 @@ class Component extends DCLogic {
   ];
 
   stats = [
-    { value: "10M+", label: "Organic Views" },
+    { value: "15M+", label: "Organic Views" },
     { value: "507%", label: "Growth Driven" },
     { value: "1st", label: "Place, HackLanta 2026" },
     { value: "10 Yrs", label: "Making Content" },
   ];
 
   campaigns = [
+    { title: "Kowalski-bot", type: "Product", role: "Founder & Builder", date: "2026", award: null,
+      blurb: "An AI content tool that finds videos already going viral in your niche, writes the script in your voice, and edits your footage to match.",
+      href: "Kowalski.html", hrefTarget: "", hasLink: true,
+      thumbs: [{ id: "row-kowalski", placeholder: "Drop Kowalski-bot cover" }] },
     { title: "Verde House", type: "Event Launch", role: "Creative Director", date: "Apr 2026", award: null,
       blurb: "A house-party boiler-room experience: creative direction, promotion, and production, solo, over two months.",
       href: "Verde-House.html", hrefTarget: "", hasLink: true,
@@ -1080,32 +1084,6 @@ class Component extends DCLogic {
   ];
 
   contentCategories = [
-    { label: "Long-Form", sub: "YouTube", aspect: "16/9", minWidth: 260, scroll: true, slots: [
-      { id: "c-lf-1", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/aAQirNg2aK4?si=mUE1cFsm633HHPSE", title: "" },
-      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "" },
-      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "" },
-      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "" },
-      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "" },
-      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "" },
-    ]},
-    { label: "Short-Form: Best Performing", sub: "Comedy", aspect: "9/16", minWidth: 340, scroll: true, slots: [
-      { id: "c-sf-comedy-1", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DFtEYEzSc2G/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
-      { id: "c-sf-comedy-2", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DLxclPXuaCv/?hl=en" },
-      { id: "c-sf-comedy-3", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVSUxrdjo1H/?hl=en" },
-      { id: "c-sf-comedy-4", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVQ9kOMDnZZ/?hl=en" },
-      { id: "c-sf-comedy-5", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVHgfu5Dk9P/?hl=en" },
-      { id: "c-sf-comedy-6", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVMmhupDstd/?hl=en" },
-      { id: "c-sf-comedy-7", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DUbKeuDDvp_/?hl=en" },
-      { id: "c-sf-comedy-8", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DOjH_rsDjqs/?hl=en" },
-    ]},
-    { label: "Short-Form: Brand Edits", sub: "Edited for the brand's own account, not mine", aspect: "9/16", minWidth: 340, scroll: true, slots: [
-      { id: "c-sf-brand-1", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DWSSR7CCVFK/?hl=en" },
-      { id: "c-sf-brand-2", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DO_pFbijhhf/?hl=en" },
-      { id: "c-sf-brand-3", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DVOoZEHjp6_/?hl=en" },
-      { id: "c-sf-brand-4", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DIbniZUONpv/?hl=en" },
-      { id: "c-sf-brand-5", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DDIMUCKRzrx/?hl=en" },
-      { id: "c-sf-brand-6", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" },
-    ]},
     { label: "Short-Form: Brand Collaborations", sub: "Posted on my account, made with a brand", aspect: "9/16", minWidth: 340, scroll: true, slots: [
       { id: "c-sf-collab-1", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DN1K2BiYtLW/?hl=en" },
       { id: "c-sf-collab-2", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DKxZm6mSb7s/?hl=en" },
@@ -1119,10 +1097,36 @@ class Component extends DCLogic {
       { id: "c-sf-collab-10", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DU_cFQ_jvCd/?hl=en" },
       { id: "c-sf-collab-11", placeholder: "Drop a collaboration video", videoUrl: "https://www.instagram.com/reel/DU3V4ODDl1h/?hl=en" },
     ]},
+    { label: "Short-Form: Brand Edits", sub: "Edited for the brand's own account, not mine", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+      { id: "c-sf-brand-1", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DWSSR7CCVFK/?hl=en" },
+      { id: "c-sf-brand-2", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DO_pFbijhhf/?hl=en" },
+      { id: "c-sf-brand-3", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DVOoZEHjp6_/?hl=en" },
+      { id: "c-sf-brand-4", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DIbniZUONpv/?hl=en" },
+      { id: "c-sf-brand-5", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DDIMUCKRzrx/?hl=en" },
+      { id: "c-sf-brand-6", placeholder: "Drop a brand edit", videoUrl: "https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" },
+    ]},
     { label: "Paid Ads", sub: "", aspect: "9/16", minWidth: 340, scroll: true, slots: [
       { id: "c-sf-paid-1", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DWudTVajhsS/?hl=en" },
       { id: "c-sf-paid-2", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DXATG4Rgmlm/?hl=en" },
       { id: "c-sf-paid-3", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DVwsUKlDjC7/?hl=en" },
+    ]},
+    { label: "Short-Form: Best Performing", sub: "Comedy", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+      { id: "c-sf-comedy-1", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DFtEYEzSc2G/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" },
+      { id: "c-sf-comedy-2", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DLxclPXuaCv/?hl=en" },
+      { id: "c-sf-comedy-3", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVSUxrdjo1H/?hl=en" },
+      { id: "c-sf-comedy-4", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVQ9kOMDnZZ/?hl=en" },
+      { id: "c-sf-comedy-5", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVHgfu5Dk9P/?hl=en" },
+      { id: "c-sf-comedy-6", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DVMmhupDstd/?hl=en" },
+      { id: "c-sf-comedy-7", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DUbKeuDDvp_/?hl=en" },
+      { id: "c-sf-comedy-8", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DOjH_rsDjqs/?hl=en" },
+    ]},
+    { label: "Long-Form", sub: "YouTube", aspect: "16/9", minWidth: 260, scroll: true, slots: [
+      { id: "c-lf-1", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/aAQirNg2aK4?si=mUE1cFsm633HHPSE", title: "" },
+      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "" },
+      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "" },
+      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "" },
+      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "" },
+      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "" },
     ]},
   ];
 
