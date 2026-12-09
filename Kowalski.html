@@ -43,9 +43,13 @@
     .kw-gtm { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #C6DDEA; }
     .kw-gtm > div { padding: 22px; border-bottom: 1px solid #C6DDEA; }
     .kw-gtm > div:nth-child(odd) { border-right: 1px solid #C6DDEA; }
+    .kw-gtm > div:nth-child(5) { grid-column: 1 / -1; border-right: none; display: flex; gap: 24px; align-items: baseline; }
+    .kw-gtm > div:nth-child(5) > p:first-child { flex: 0 0 150px; margin: 0; }
     @media (max-width: 700px) {
       .kw-gtm { grid-template-columns: 1fr; }
       .kw-gtm > div:nth-child(odd) { border-right: none; }
+      .kw-gtm > div:nth-child(5) { grid-column: auto; display: block; }
+      .kw-gtm > div:nth-child(5) > p:first-child { margin: 0 0 8px; }
     }
   </style>
 </helmet>
@@ -132,6 +136,22 @@
     </div>
   </section>
 
+  <!-- PHOTO GALLERY (renders only when the gallery array has entries) -->
+  <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:64px clamp(20px,4vw,64px) 0">
+      <div style="max-width:1000px;margin:0 auto">
+        <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 24px">Product Gallery</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <sc-for list="{{ gallery }}" as="photo" hint-placeholder-count="3">
+            <div style="border:1px solid #C6DDEA;background:#ffffff;overflow:hidden">
+              <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
   <!-- MARKETING & GO TO MARKET -->
   <section style="padding:64px clamp(20px,4vw,64px) 0">
     <div style="max-width:1000px;margin:0 auto">
@@ -163,6 +183,11 @@
             <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Hands-on beta limited to the first 10&ndash;20 customers, each set up personally by me.</p>
           </div>
 
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Channel</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Landing site with Stripe checkout and booking.</p>
+          </div>
+
         </div>
       </div>
 
@@ -191,8 +216,16 @@ class Component extends DCLogic {
     },
   ];
 
+  // PHOTO GALLERY
+  // Add photos by appending entries to this array. The section stays hidden
+  // until there is at least one entry. Image files live in public/kowalski/.
+  // Format: { src: "public/kowalski/<filename>", alt: "<what the photo shows>" }
+  // Example:
+  //   { src: "public/kowalski/telegram-chat.jpg", alt: "Kowalski's Telegram thread mid-edit" },
+  gallery = [];
+
   renderVals() {
-    return { narrative: this.narrative };
+    return { narrative: this.narrative, gallery: this.gallery, hasGallery: this.gallery.length > 0 };
   }
 }
 </script>

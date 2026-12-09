@@ -43,9 +43,13 @@
     .kw-gtm { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #C6DDEA; }
     .kw-gtm > div { padding: 22px; border-bottom: 1px solid #C6DDEA; }
     .kw-gtm > div:nth-child(odd) { border-right: 1px solid #C6DDEA; }
+    .kw-gtm > div:nth-child(5) { grid-column: 1 / -1; border-right: none; display: flex; gap: 24px; align-items: baseline; }
+    .kw-gtm > div:nth-child(5) > p:first-child { flex: 0 0 150px; margin: 0; }
     @media (max-width: 700px) {
       .kw-gtm { grid-template-columns: 1fr; }
       .kw-gtm > div:nth-child(odd) { border-right: none; }
+      .kw-gtm > div:nth-child(5) { grid-column: auto; display: block; }
+      .kw-gtm > div:nth-child(5) > p:first-child { margin: 0 0 8px; }
     }
   </style>
 </helmet>
@@ -132,6 +136,22 @@
     </div>
   </section>
 
+  <!-- PHOTO GALLERY (renders only when the gallery array has entries) -->
+  <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:64px clamp(20px,4vw,64px) 0">
+      <div style="max-width:1000px;margin:0 auto">
+        <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 24px">Product Gallery</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <sc-for list="{{ gallery }}" as="photo" hint-placeholder-count="3">
+            <div style="border:1px solid #C6DDEA;background:#ffffff;overflow:hidden">
+              <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
   <!-- MARKETING & GO TO MARKET -->
   <section style="padding:64px clamp(20px,4vw,64px) 0">
     <div style="max-width:1000px;margin:0 auto">
@@ -163,6 +183,11 @@
             <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Hands-on beta limited to the first 10&ndash;20 customers, each set up personally by me.</p>
           </div>
 
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Channel</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Landing site with Stripe checkout and booking.</p>
+          </div>
+
         </div>
       </div>
 
@@ -191,8 +216,16 @@ class Component extends DCLogic {
     },
   ];
 
+  // PHOTO GALLERY
+  // Add photos by appending entries to this array. The section stays hidden
+  // until there is at least one entry. Image files live in public/kowalski/.
+  // Format: { src: "public/kowalski/<filename>", alt: "<what the photo shows>" }
+  // Example:
+  //   { src: "public/kowalski/telegram-chat.jpg", alt: "Kowalski's Telegram thread mid-edit" },
+  gallery = [];
+
   renderVals() {
-    return { narrative: this.narrative };
+    return { narrative: this.narrative, gallery: this.gallery, hasGallery: this.gallery.length > 0 };
   }
 }
 </script>
@@ -285,34 +318,42 @@ class Component extends DCLogic {
   </section>
 
   
-  <section data-dc-tpl="59" style="padding: 64px clamp(20px, 4vw, 64px) 0px;">
-    <div data-dc-tpl="60" style="max-width: 1000px; margin: 0px auto;">
+  
 
-      <div data-dc-tpl="61" style="background: rgb(255, 255, 255); border: 1px solid rgb(198, 221, 234); padding: clamp(24px, 4vw, 44px);">
-        <p data-dc-tpl="62" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 10px;">Marketing &amp; Go-to-Market</p>
-        <p data-dc-tpl="63" style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.25; color: rgb(13, 37, 54); margin: 0px 0px 6px; text-transform: uppercase;">Start every video from one that's already working.</p>
-        <p data-dc-tpl="64" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.7; margin: 0px 0px 32px; line-height: 1.7;">Set directly against generic AI scripts: ChatGPT writes from nothing, Kowalski starts from a video that already outperformed.</p>
+  
+  <section data-dc-tpl="67" style="padding: 64px clamp(20px, 4vw, 64px) 0px;">
+    <div data-dc-tpl="68" style="max-width: 1000px; margin: 0px auto;">
 
-        <div data-dc-tpl="65" class="kw-gtm">
+      <div data-dc-tpl="69" style="background: rgb(255, 255, 255); border: 1px solid rgb(198, 221, 234); padding: clamp(24px, 4vw, 44px);">
+        <p data-dc-tpl="70" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 10px;">Marketing &amp; Go-to-Market</p>
+        <p data-dc-tpl="71" style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.25; color: rgb(13, 37, 54); margin: 0px 0px 6px; text-transform: uppercase;">Start every video from one that's already working.</p>
+        <p data-dc-tpl="72" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.7; margin: 0px 0px 32px; line-height: 1.7;">Set directly against generic AI scripts: ChatGPT writes from nothing, Kowalski starts from a video that already outperformed.</p>
 
-          <div data-dc-tpl="66">
-            <p data-dc-tpl="67" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Brand System</p>
-            <p data-dc-tpl="68" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">A penguin mascot that reads at icon size, a calm, numbers-first voice (no "revolutionary", no hype; every claim carries a number), and a restrained blue palette.</p>
+        <div data-dc-tpl="73" class="kw-gtm">
+
+          <div data-dc-tpl="74">
+            <p data-dc-tpl="75" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Brand System</p>
+            <p data-dc-tpl="76" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">A penguin mascot that reads at icon size, a calm, numbers-first voice (no "revolutionary", no hype; every claim carries a number), and a restrained blue palette.</p>
           </div>
 
-          <div data-dc-tpl="69">
-            <p data-dc-tpl="70" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Pricing Strategy</p>
-            <p data-dc-tpl="71" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">One-time purchase, no subscription. $250 list, $99 launch price. Customers pay their own AI usage, so there's no recurring markup.</p>
+          <div data-dc-tpl="77">
+            <p data-dc-tpl="78" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Pricing Strategy</p>
+            <p data-dc-tpl="79" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">One-time purchase, no subscription. $250 list, $99 launch price. Customers pay their own AI usage, so there's no recurring markup.</p>
           </div>
 
-          <div data-dc-tpl="72">
-            <p data-dc-tpl="73" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Sales Motion</p>
-            <p data-dc-tpl="74" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">A 15-slide sales deck built around a live demo run on the prospect's own niche, ending in a 20-minute setup call where Kowalski is installed over screen share.</p>
+          <div data-dc-tpl="80">
+            <p data-dc-tpl="81" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Sales Motion</p>
+            <p data-dc-tpl="82" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">A 15-slide sales deck built around a live demo run on the prospect's own niche, ending in a 20-minute setup call where Kowalski is installed over screen share.</p>
           </div>
 
-          <div data-dc-tpl="75">
-            <p data-dc-tpl="76" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Beta Program</p>
-            <p data-dc-tpl="77" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">Hands-on beta limited to the first 10–20 customers, each set up personally by me.</p>
+          <div data-dc-tpl="83">
+            <p data-dc-tpl="84" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Beta Program</p>
+            <p data-dc-tpl="85" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">Hands-on beta limited to the first 10–20 customers, each set up personally by me.</p>
+          </div>
+
+          <div data-dc-tpl="86">
+            <p data-dc-tpl="87" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 8px;">Channel</p>
+            <p data-dc-tpl="88" style="font-size: 14px; color: rgb(13, 37, 54); opacity: 0.8; margin: 0px; line-height: 1.7;">Landing site with Stripe checkout and booking.</p>
           </div>
 
         </div>
@@ -323,9 +364,9 @@ class Component extends DCLogic {
 
   </main>
 
-  <footer data-dc-tpl="78" style="padding: 60px clamp(20px, 4vw, 64px); border-top: 1px solid rgb(30, 30, 30); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-    <a data-dc-tpl="79" href="index.html#campaigns" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242, 242, 240, 0.6); font-weight: 600;">← All Case Studies</a>
-    <a data-dc-tpl="80" href="Verde-House.html" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0, 204, 0); font-weight: 600;">Next: Verde House →</a>
+  <footer data-dc-tpl="89" style="padding: 60px clamp(20px, 4vw, 64px); border-top: 1px solid rgb(30, 30, 30); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <a data-dc-tpl="90" href="index.html#campaigns" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242, 242, 240, 0.6); font-weight: 600;">← All Case Studies</a>
+    <a data-dc-tpl="91" href="Verde-House.html" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0, 204, 0); font-weight: 600;">Next: Verde House →</a>
   </footer></div></div>
 </noscript>
 </body>
