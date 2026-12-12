@@ -66,7 +66,7 @@
   <section style="padding:32px clamp(20px,4vw,64px) 0">
     <div style="max-width:1000px;margin:0 auto;display:flex;gap:40px;align-items:center;flex-wrap:wrap">
       <div style="width:220px;flex-shrink:0">
-        <img src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width:100%;height:auto;display:block"/>
+        <img decoding="async" src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width:100%;height:auto;display:block"/>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:32px;flex:1;min-width:220px">
         <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="3">

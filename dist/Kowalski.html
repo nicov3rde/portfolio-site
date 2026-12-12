@@ -68,7 +68,7 @@
       <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 18px">Product &middot; 2026</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px">
         <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(3rem,8vw,5.5rem);line-height:0.92;text-transform:uppercase;margin:0;color:#0D2536">Kowalski-bot</h1>
-        <img src="public/kowalski/kowalski-mascot.jpg" alt="Kowalski-bot mascot, a penguin wearing headphones" style="width:min(180px,40vw);height:auto;display:block;border:1px solid #C6DDEA;">
+        <img decoding="async" src="public/kowalski/kowalski-mascot.jpg" alt="Kowalski-bot mascot, a penguin wearing headphones" style="width:min(180px,40vw);height:auto;display:block;border:1px solid #C6DDEA;">
       </div>
       <p style="font-size:clamp(17px,2vw,23px);color:#0D2536;line-height:1.5;max-width:640px;margin:0 0 16px;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:0.01em">Never wonder what to film again.</p>
       <p style="font-size:clamp(15px,1.6vw,18px);color:#0D2536;line-height:1.6;max-width:640px;margin:0 0 28px;opacity:0.78">An AI video agent on Telegram. He finds what's already working in your niche, turns it into your script, tells you what to film, and edits the footage.</p>
@@ -147,7 +147,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
           <sc-for list="{{ gallery }}" as="photo" hint-placeholder-count="3">
             <div style="border:1px solid #C6DDEA;background:#ffffff;overflow:hidden">
-              <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
+              <img decoding="async" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
             </div>
           </sc-for>
         </div>
@@ -258,7 +258,7 @@ class Component extends DCLogic {
       <p data-dc-tpl="11" style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(23, 104, 168); font-weight: 600; margin: 0px 0px 18px;">Product · 2026</p>
       <div data-dc-tpl="12" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px;">
         <h1 data-dc-tpl="13" style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.92; text-transform: uppercase; margin: 0px; color: rgb(13, 37, 54);">Kowalski-bot</h1>
-        <img data-dc-tpl="14" src="public/kowalski/kowalski-mascot.jpg" alt="Kowalski-bot mascot, a penguin wearing headphones" style="width: min(180px, 40vw); height: auto; display: block; border: 1px solid rgb(198, 221, 234);">
+        <img data-dc-tpl="14" decoding="async" src="public/kowalski/kowalski-mascot.jpg" alt="Kowalski-bot mascot, a penguin wearing headphones" style="width: min(180px, 40vw); height: auto; display: block; border: 1px solid rgb(198, 221, 234);">
       </div>
       <p data-dc-tpl="15" style="font-size: clamp(17px, 2vw, 23px); color: rgb(13, 37, 54); line-height: 1.5; max-width: 640px; margin: 0px 0px 16px; font-weight: 700; font-family: &quot;Space Grotesk&quot;, sans-serif; letter-spacing: 0.01em;">Never wonder what to film again.</p>
       <p data-dc-tpl="16" style="font-size: clamp(15px, 1.6vw, 18px); color: rgb(13, 37, 54); line-height: 1.6; max-width: 640px; margin: 0px 0px 28px; opacity: 0.78;">An AI video agent on Telegram. He finds what's already working in your niche, turns it into your script, tells you what to film, and edits the footage.</p>

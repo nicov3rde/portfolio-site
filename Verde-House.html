@@ -67,7 +67,7 @@
   <section style="padding:32px clamp(20px,4vw,64px) 0">
     <div style="max-width:1000px;margin:0 auto;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
       <div style="width:220px;flex-shrink:0">
-        <img src="public/verde_house_flyer.jpg" alt="Verde House flyer" loading="lazy" style="width:100%;height:auto;display:block"/>
+        <img decoding="async" src="public/verde_house_flyer.jpg" alt="Verde House flyer" loading="lazy" style="width:100%;height:auto;display:block"/>
       </div>
       <div style="display:grid;grid-template-columns:repeat(2,auto);gap:28px 44px;flex:1;min-width:260px;border-top:1px solid #1e1e1e;border-left:1px solid #1e1e1e">
         <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="4">

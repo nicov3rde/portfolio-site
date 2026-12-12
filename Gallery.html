@@ -82,7 +82,7 @@
         <sc-for list="{{ galleryImages }}" as="g" hint-placeholder-count="11">
           <div class="gal-item">
             <div class="gal-frame">
-              <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
+              <img decoding="async" src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
             </div>
           </div>
         </sc-for>
