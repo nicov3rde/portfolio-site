@@ -35,6 +35,7 @@ const PAGES = [
   "Gallery.html",
   "Kowalski.html",
   "LinkedOut.html",
+  "Resume.html",
   "Underground-Journal.html",
   "Verde-House.html",
   "Writing.html",

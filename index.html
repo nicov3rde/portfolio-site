@@ -58,6 +58,22 @@
     }
     @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
     .dc-desktop-nav { display: none; }
+
+    /* Hero gallery crawl */
+    .gal-crawl { margin-top: 24px; overflow: hidden; position: relative; }
+    .gal-crawl-track { display: flex; width: max-content; animation: galCrawl 55s linear infinite; }
+    .gal-crawl:hover .gal-crawl-track,
+    .gal-crawl:focus-within .gal-crawl-track { animation-play-state: paused; }
+    .gal-crawl-half { display: flex; gap: 10px; padding-right: 10px; flex: 0 0 auto; }
+    .gal-crawl-item { display: block; flex: 0 0 auto; }
+    .gal-crawl-item img { height: 180px; width: auto; display: block; border-radius: 10px; }
+    @keyframes galCrawl { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+    @media (max-width: 640px) {
+      .gal-crawl { margin-top: 30px; }
+      .gal-crawl-half { gap: 8px; padding-right: 8px; }
+      .gal-crawl-item img { height: 120px; border-radius: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gal-crawl-track { animation: none; } }
     .dc-menu-btn { display: flex; }
     @media (min-width: 860px) {
       .dc-desktop-nav { display: flex; }
@@ -802,24 +818,56 @@
   
 
   <!-- CAMPAIGNS - floating, centered, no dividers -->
-  <section id="hero" style="min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 120px clamp(20px,4vw,64px) 60px; padding-bottom: 0px; padding-top: 20px">
+  <section id="hero" style="min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding: 120px clamp(20px,4vw,64px) 60px; padding-bottom: 0px; padding-top: 20px">
     
   <div style="max-width:1100px;margin:0 auto;width:100%">
       
-      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700; font-size: clamp(3.2rem, 15vw, 227px); line-height: 0.92; text-transform: uppercase; margin: 0 0 32px; color: #f2f2f0">Nico Verde.</h1>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700; font-size: clamp(3.2rem, min(15vw, 18vh), 227px); line-height: 0.92; text-transform: uppercase; margin: 0 0 24px; color: #f2f2f0">Nico Verde.</h1>
       <!-- tier 2: pitch -->
       
-      <p style="font-size: 15px; line-height: 1.7; color: #c9c9c7; max-width: 600px; margin: 0 0 40px">Creative Manager. 10 years in content, 15M+ views. I make campaigns that sell, for companies moving fast enough to keep up.</p><div style="display:flex;flex-wrap:wrap;gap:16px">
+      <p style="font-size: 15px; line-height: 1.7; color: #c9c9c7; max-width: 600px; margin: 0 0 30px">Creative Manager. 10 years in content, 15M+ views. I make campaigns that sell, for companies moving fast enough to keep up.</p><div style="display:flex;flex-wrap:wrap;gap:16px">
         
         
-<a href="/resume.pdf" download="Nico-Verde-Resume.pdf" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 16px 32px; border: 1px solid #00cc00; color: #00cc00; text-align: center">Resume</a><a href="Gallery.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Gallery</a><a href="Writing.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Writing</a></div>
+<a href="Resume.html" style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 16px 32px; border: 1px solid #00cc00; color: #00cc00; text-align: center">Resume</a><a href="Gallery.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Gallery</a><a href="Writing.html" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;padding:16px 32px;border:1px solid rgba(242,242,240,0.25);color:rgba(242,242,240,0.7)">Writing</a></div>
+
+      <div class="gal-crawl" aria-label="Gallery highlights">
+        <div class="gal-crawl-track">
+          <div class="gal-crawl-half">
+            <sc-for list="{{ crawlImages }}" as="g" hint-placeholder-count="6">
+              <a class="gal-crawl-item" href="Gallery.html" aria-label="{{ g.alt }}">
+                <img src="{{ g.thumb }}" alt="{{ g.alt }}" width="{{ g.w }}" height="{{ g.h }}" loading="lazy" decoding="async">
+              </a>
+            </sc-for>
+          </div>
+          <div class="gal-crawl-half" aria-hidden="true">
+            <sc-for list="{{ crawlImages }}" as="g2" hint-placeholder-count="6">
+              <a class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img src="{{ g2.thumb }}" alt="" width="{{ g2.w }}" height="{{ g2.h }}" loading="lazy" decoding="async">
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
     </div></section>
 
   <!-- CONTENT MADE -->
   <section id="content" style="padding: 100px clamp(20px,4vw,64px); background: #0f0f0f; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e; padding-top: 56px; padding-bottom: 56px">
     <div style="max-width:1300px;margin:0 auto">
       <p style="font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(0,204,0,0.6);margin:0 0 14px;font-weight:600">Content I've Made</p>
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 40px;color:#f2f2f0">Short-Form, Long-Form, All Of It</h2>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 20px;color:#f2f2f0">Hooks that stop the scroll. Stories that stick.</h2>
+      <p style="font-size:15px;line-height:1.7;color:#c9c9c7;max-width:640px;margin:0 0 24px">Ten years making content. I make UGC and brand content built to hold attention: a hook in the first second, a story people follow to the end, and graphics that make it look expensive. The goal is brand awareness people remember.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 44px">
+        <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(0,204,0,0.7);font-weight:600">Worked with</span>
+        <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.42)">thedup</span>
+        <span style="color:rgba(242,242,240,0.22)">&middot;</span>
+        <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.42)">Open Hand Atlanta</span>
+        <span style="color:rgba(242,242,240,0.22)">&middot;</span>
+        <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.42)">AB Cookie Company</span>
+        <span style="color:rgba(242,242,240,0.22)">&middot;</span>
+        <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.42)">Sonny Digital</span>
+        <span style="color:rgba(242,242,240,0.22)">&middot;</span>
+        <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,242,240,0.42)">New York Fashion Week</span>
+      </div>
 
       <sc-for list="{{ contentCategories }}" as="cat" hint-placeholder-count="7">
         <div style="margin-bottom:56px">
@@ -837,6 +885,9 @@
                       <span style="width:52px;height:52px;border-radius:50%;background:rgba(8,8,8,0.65);display:flex;align-items:center;justify-content:center;color:#00cc00;font-size:18px">▶</span>
                     </span>
                   </a>
+                  <sc-if value="{{ slot.title }}" hint-placeholder-val="{{ false }}">
+                    <p style="font-size:13px;line-height:1.45;color:rgba(242,242,240,0.62);margin:10px 0 0;font-weight:400">{{ slot.title }}</p>
+                  </sc-if>
                 </sc-if>
                 <sc-if value="{{ slot.isTiktok }}" hint-placeholder-val="{{ false }}">
                   <div style="width:100%;aspect-ratio:{{ cat.aspect }};overflow:hidden;background:#000">
@@ -1038,6 +1089,7 @@ class Component extends DCLogic {
     { label: "Media Kit", href: "https://beacons.ai/nicoverde/mediakit?origin=lib", target: "_blank" },
     { label: "Gallery", href: "Gallery.html", target: "" },
     { label: "Writing", href: "Writing.html", target: "" },
+    { label: "Resume", href: "Resume.html", target: "" },
   ];
 
   skillGroups = [
@@ -1122,7 +1174,7 @@ class Component extends DCLogic {
       { id: "c-sf-paid-2", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DXATG4Rgmlm/?hl=en" },
       { id: "c-sf-paid-3", placeholder: "Drop a paid ad", videoUrl: "https://www.instagram.com/reel/DVwsUKlDjC7/?hl=en" },
     ]},
-    { label: "Short-Form: Best Performing", sub: "Comedy", aspect: "9/16", minWidth: 340, scroll: true, slots: [
+    { label: "Short-Form: Best Performing", sub: "Organic, on my own accounts", aspect: "9/16", minWidth: 340, scroll: true, slots: [
       { id: "c-sf-comedy-9", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/Dbj6yXPuBc1/?hl=en" },
       { id: "c-sf-comedy-10", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/Db7Hs9TOqYx/?hl=en" },
       { id: "c-sf-comedy-11", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DcP01BZO824/?hl=en" },
@@ -1136,12 +1188,11 @@ class Component extends DCLogic {
       { id: "c-sf-comedy-8", placeholder: "Drop best-performing comedy video", videoUrl: "https://www.instagram.com/reel/DOjH_rsDjqs/?hl=en" },
     ]},
     { label: "Long-Form", sub: "YouTube", aspect: "16/9", minWidth: 260, scroll: true, slots: [
-      { id: "c-lf-1", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/aAQirNg2aK4?si=mUE1cFsm633HHPSE", title: "" },
-      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "" },
-      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "" },
-      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "" },
-      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "" },
-      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "" },
+      { id: "c-lf-2", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/3DjUqDm4JLk?si=eqZ3gtcX0oFOSRw9", title: "Why Are Storage Units Everywhere?" },
+      { id: "c-lf-3", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/U1OyVglFNQs?si=ffPg-E_0xt6TrdIQ", title: "Y2K and the Future of Fashion" },
+      { id: "c-lf-4", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/SIwzdP6CGzg?si=jEKp2Gi6u4ma4iHB", title: "LinkedOut: Turning Regular Speech into Corporate Jargon" },
+      { id: "c-lf-5", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/1jmz_JNHQ8U?si=YNJDB0kTUM_UBSPG", title: "Why Did I Get an Android?" },
+      { id: "c-lf-6", placeholder: "Drop a long-form video", videoUrl: "https://youtu.be/by9NhjjDJBE?si=DyWgY80xPZmKEMUl", title: "Traveler: The Short Film" },
     ]},
   ];
 
@@ -1181,11 +1232,42 @@ class Component extends DCLogic {
 
   toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
 
+  // Hero crawl: thumbs mirror Gallery.html, shuffled once per page load.
+  crawlImages = [
+    { thumb: "public/gallery/thumbs/new-18.webp", w: 600, h: 400, alt: "Photograph of a shirtless man with long dark hair standing among dense bamboo, lit by low green light" },
+    { thumb: "public/gallery/thumbs/new-12.webp", w: 541, h: 400, alt: "Painting of nine friends posed together on a green hillside, linked by a dotted yellow line and scattered with colorful orbs" },
+    { thumb: "public/gallery/thumbs/new-13.webp", w: 534, h: 400, alt: "Photograph of a pink and purple graffiti piece on a weathered concrete wall, with a spray can standing in the dirt below" },
+    { thumb: "public/gallery/thumbs/new-14.webp", w: 266, h: 400, alt: "Photograph of a densely packed antique shop display of brass, ceramics and framed prints, with a WELCOME ON BOARD life ring at the top" },
+    { thumb: "public/gallery/thumbs/new-15.webp", w: 319, h: 400, alt: "Oil portrait of a young person with dark shaggy hair, brow and lip piercings, lit by warm light against deep black shadow" },
+    { thumb: "public/gallery/thumbs/new-16.webp", w: 319, h: 400, alt: "Painted close-up portrait of a person with spiky dark hair and lip piercings, rendered in yellow and green tones against blue-grey" },
+    { thumb: "public/gallery/thumbs/new-17.webp", w: 400, h: 400, alt: "Impressionistic painting of a sunlit park, a small figure seated at the base of a large tree with dappled green light" },
+    { thumb: "public/gallery/thumbs/new-1.webp", w: 600, h: 400, alt: "Three friends posing for a fisheye-lens photo outdoors on a college campus lawn" },
+    { thumb: "public/gallery/thumbs/new-2.webp", w: 516, h: 400, alt: "Acrylic painting of a snow-capped mountain reflected in a lake at sunset, framed by pine trees" },
+    { thumb: "public/gallery/thumbs/new-3.webp", w: 225, h: 400, alt: "Model walking a fashion runway in a white ribbed dress, pearl necklace, and mint green fur coat" },
+    { thumb: "public/gallery/thumbs/new-4.webp", w: 600, h: 400, alt: "A woman sitting in a doorway decorated with doll figures, surrounded by potted cacti" },
+    { thumb: "public/gallery/thumbs/new-5.webp", w: 600, h: 400, alt: "A trellised garden with red autumn vines and stone steps, framed through an arched cutout in a wall" },
+    { thumb: "public/gallery/thumbs/new-6.webp", w: 419, h: 400, alt: "Black-and-white portrait of a smiling chef behind a restaurant kitchen counter" },
+    { thumb: "public/gallery/thumbs/new-7.webp", w: 318, h: 400, alt: "A hillside field of colorful wildflowers overlooking a forested mountain valley" },
+    { thumb: "public/gallery/thumbs/new-8.webp", w: 507, h: 400, alt: "Colorful painting of a stylized dragon with swirling green, red, and orange patterns" },
+    { thumb: "public/gallery/thumbs/new-9.webp", w: 267, h: 400, alt: "A bird flying over the red rock hoodoos of Bryce Canyon National Park" },
+    { thumb: "public/gallery/thumbs/new-10.webp", w: 267, h: 400, alt: "A person in a plaid jacket walking through a grassy meadow toward pine trees and mountains at dusk" },
+    { thumb: "public/gallery/thumbs/new-11.webp", w: 600, h: 400, alt: "A weathered Union St. sign in front of abandoned wooden buildings in a ghost town" },
+  ];
+
+  crawlOrder = (() => {
+    const a = [...this.crawlImages];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  })();
+
   renderVals() {
     const contentCategories = this.contentCategories.map(cat => ({
       ...cat,
       gridStyle: cat.scroll
-        ? "display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch"
+        ? "display:flex;gap:14px;overflow-x:auto;position:relative;padding-bottom:8px;-webkit-overflow-scrolling:touch"
         : `display:grid;grid-template-columns:repeat(auto-fit,minmax(${cat.minWidth}px,1fr));gap:14px`,
       itemStyle: cat.scroll ? `flex-shrink:0;width:min(${cat.minWidth}px,80vw);zoom:0.65` : "",
       slots: cat.slots.map(slot => ({ ...slot, ...this.resolveVideo(slot.videoUrl, slot.title) })),
@@ -1206,6 +1288,7 @@ class Component extends DCLogic {
       menuLabel: this.state.menuOpen ? "Close" : "Menu",
       toggleMenu: this.toggleMenu,
       navBarStyle: "position:sticky;top:0;z-index:50;background:rgba(8,8,8,0.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,204,0,0.25);box-shadow:0 4px 24px rgba(0,0,0,0.4)",
+      crawlImages: this.crawlOrder,
     };
   }
 }
