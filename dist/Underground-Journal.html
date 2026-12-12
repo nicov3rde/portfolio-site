@@ -66,7 +66,7 @@
   <section style="padding:32px clamp(20px,4vw,64px) 0">
     <div style="max-width:1000px;margin:0 auto;display:flex;gap:40px;align-items:center;flex-wrap:wrap">
       <div style="width:220px;flex-shrink:0">
-        <img src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width:100%;height:auto;display:block"/>
+        <img decoding="async" src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width:100%;height:auto;display:block"/>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:32px;flex:1;min-width:220px">
         <sc-for list="{{ stats }}" as="stat" hint-placeholder-count="3">
@@ -112,7 +112,7 @@
 
       <div style="min-width:0;max-width:100%">
         <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#00cc00;font-weight:600;margin:0 0 14px">The Execution</p>
-        <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;min-width:0;max-width:100%;-webkit-overflow-scrolling:touch">
+        <div style="display:flex;gap:14px;overflow-x:auto;position:relative;padding-bottom:8px;min-width:0;max-width:100%;-webkit-overflow-scrolling:touch">
           <sc-for list="{{ videos }}" as="v" hint-placeholder-count="6">
             <div style="flex-shrink:0;width:min(280px,80vw);zoom:0.65">
               <div style="width:100%;min-width:326px">
@@ -216,7 +216,7 @@ class Component extends DCLogic {
   <section data-dc-tpl="21" style="padding: 32px clamp(20px, 4vw, 64px) 0px;">
     <div data-dc-tpl="22" style="max-width: 1000px; margin: 0px auto; display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
       <div data-dc-tpl="23" style="width: 220px; flex-shrink: 0;">
-        <img data-dc-tpl="24" src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width: 100%; height: auto; display: block;">
+        <img data-dc-tpl="24" decoding="async" src="public/underground_journal_cover.jpg" alt="Cover of an Underground Journal issue" loading="lazy" style="width: 100%; height: auto; display: block;">
       </div>
       <div data-dc-tpl="25" style="display: flex; flex-wrap: wrap; gap: 32px; flex: 1 1 0%; min-width: 220px;">
         
@@ -311,41 +311,41 @@ class Component extends DCLogic {
 
       <div data-dc-tpl="48" style="min-width: 0px; max-width: 100%;">
         <p data-dc-tpl="49" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(0, 204, 0); font-weight: 600; margin: 0px 0px 14px;">The Execution</p>
-        <div data-dc-tpl="50" style="display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; min-width: 0px; max-width: 100%;">
+        <div data-dc-tpl="50" style="display: flex; gap: 14px; overflow-x: auto; position: relative; padding-bottom: 8px; min-width: 0px; max-width: 100%;">
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFaqh35uT2V/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DFaqh35uT2V/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DFaqh35uT2V/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DDZ10ZlugNB/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DDZ10ZlugNB/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DDZ10ZlugNB/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DCHfV-HOCa9/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DA6lYJJy0Qg/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DA6lYJJy0Qg/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DA6lYJJy0Qg/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPT_0OMDr3L/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DPT_0OMDr3L/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DPT_0OMDr3L/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
             <div data-dc-tpl="52" style="flex-shrink: 0; width: min(280px, 80vw); zoom: 0.65;">
               <div data-dc-tpl="53" style="width: 100%; min-width: 326px;">
-                <blockquote data-dc-tpl="54" class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSVzowlDgxn/?hl=en" style="width: 100%; margin: 0px;"></blockquote>
+                <iframe data-dc-tpl="54" class="instagram-media" id="instagram-embed-0" src="https://www.instagram.com/reel/DSVzowlDgxn/?hl=en/embed/?cr=1&amp;rd=http%3A%2F%2F127.0.0.1%3A62691&amp;rp=%2FUnderground-Journal.html#%7B%22ci%22%3A0%2C%22os%22%3A300.1000000014901%2C%22ls%22%3A71.30000000074506%2C%22le%22%3A273.90000000037253%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="0" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="width: 100%; background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px; min-width: 326px; padding: 0px; position: absolute;"></iframe><blockquote data-dc-tpl="55" class=" instagram-media-registered" data-instgrm-permalink="https://www.instagram.com/reel/DSVzowlDgxn/?hl=en" id="instagram-media-payload-0" style="width: 100%; margin: 0px;"></blockquote>
               </div>
             </div>
           
@@ -356,9 +356,9 @@ class Component extends DCLogic {
   </section>
 
   </main>
-  <footer data-dc-tpl="55" style="padding: 60px clamp(20px, 4vw, 64px); border-top: 1px solid rgb(30, 30, 30); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-    <a data-dc-tpl="56" href="LinkedOut.html" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242, 242, 240, 0.6); font-weight: 600;">← LinkedOut</a>
-    <a data-dc-tpl="57" href="index.html#campaigns" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0, 204, 0); font-weight: 600;">See More Work →</a>
+  <footer data-dc-tpl="56" style="padding: 60px clamp(20px, 4vw, 64px); border-top: 1px solid rgb(30, 30, 30); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <a data-dc-tpl="57" href="LinkedOut.html" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242, 242, 240, 0.6); font-weight: 600;">← LinkedOut</a>
+    <a data-dc-tpl="58" href="index.html#campaigns" style="display: inline-block; padding: 15px 8px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0, 204, 0); font-weight: 600;">See More Work →</a>
   </footer></div></div>
 </noscript>
 </body>

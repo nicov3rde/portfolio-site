@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kowalski-bot Case Study - Nico Verde</title>
+<meta name="description" content="Kowalski-bot: an AI video agent on Telegram that finds what's already working in your niche, writes the script, and edits the footage. Built by Nico Verde at Verde House Productions.">
+<link rel="canonical" href="https://nicoverde.house/Kowalski.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kowalski-bot Case Study - Nico Verde">
+<meta property="og:description" content="An AI video agent on Telegram. He finds what's already working in your niche, turns it into your script, tells you what to film, and edits the footage.">
+<meta property="og:url" content="https://nicoverde.house/Kowalski.html">
+<meta property="og:image" content="https://nicoverde.house/public/kowalski/kowalski-mascot.jpg">
+<meta property="og:site_name" content="Nico Verde">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kowalski-bot Case Study - Nico Verde">
+<meta name="twitter:description" content="An AI video agent on Telegram. He finds what's already working in your niche, turns it into your script, tells you what to film, and edits the footage.">
+<meta name="twitter:image" content="https://nicoverde.house/public/kowalski/kowalski-mascot.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Kowalski-bot", "description": "An AI video agent on Telegram that finds what is already working in your niche, writes the script, and edits the footage.", "url": "https://nicoverde.house/Kowalski.html", "image": "https://nicoverde.house/public/kowalski/kowalski-mascot.jpg", "creator": {"@type": "Person", "name": "Nico Verde", "url": "https://nicoverde.house/"}}</script>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    html, body { overflow-x: clip; max-width: 100%; }
+    body { margin: 0; background: #080808; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #1768A8; color: #fff; }
+    a { color: #00cc00; text-decoration: none; }
+    a:hover { color: #33dd33; }
+    /* Kowalski body palette, scoped to the page body only */
+    .kw a { color: #1768A8; }
+    .kw a:hover { color: #0F4C7D; }
+    .kw-gtm { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #C6DDEA; }
+    .kw-gtm > div { padding: 22px; border-bottom: 1px solid #C6DDEA; }
+    .kw-gtm > div:nth-child(odd) { border-right: 1px solid #C6DDEA; }
+    .kw-gtm > div:nth-child(5) { grid-column: 1 / -1; border-right: none; display: flex; gap: 24px; align-items: baseline; }
+    .kw-gtm > div:nth-child(5) > p:first-child { flex: 0 0 150px; margin: 0; }
+    @media (max-width: 700px) {
+      .kw-gtm { grid-template-columns: 1fr; }
+      .kw-gtm > div:nth-child(odd) { border-right: none; }
+      .kw-gtm > div:nth-child(5) { grid-column: auto; display: block; }
+      .kw-gtm > div:nth-child(5) > p:first-child { margin: 0 0 8px; }
+    }
+  </style>
+</helmet>
+
+<div style="background:#080808;color:#f2f2f0;font-family:'Space Mono',monospace;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:20;background:rgba(8,8,8,0.9);backdrop-filter:blur(10px);border-bottom:1px solid #1e1e1e;padding:22px clamp(20px,4vw,64px)">
+    <a href="index.html#campaigns" style="display:inline-block;padding:15px 8px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,242,240,0.6);font-weight:600;">&#8592; All Case Studies</a>
+  </header>
+
+  <main class="kw" style="background:#E2F0F8;color:#0D2536">
+
+  <!-- HERO -->
+  <section style="padding:70px clamp(20px,4vw,64px) 0">
+    <div style="max-width:1000px;margin:0 auto">
+      <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 18px">Product &middot; 2026</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px">
+        <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(3rem,8vw,5.5rem);line-height:0.92;text-transform:uppercase;margin:0;color:#0D2536">Kowalski-bot</h1>
+        <img decoding="async" src="public/kowalski/kowalski-mascot.jpg" alt="Kowalski-bot mascot, a penguin wearing headphones" style="width:min(180px,40vw);height:auto;display:block;border:1px solid #C6DDEA;">
+      </div>
+      <p style="font-size:clamp(17px,2vw,23px);color:#0D2536;line-height:1.5;max-width:640px;margin:0 0 16px;font-weight:700;font-family:'Space Grotesk',sans-serif;letter-spacing:0.01em">Never wonder what to film again.</p>
+      <p style="font-size:clamp(15px,1.6vw,18px);color:#0D2536;line-height:1.6;max-width:640px;margin:0 0 28px;opacity:0.78">An AI video agent on Telegram. He finds what's already working in your niche, turns it into your script, tells you what to film, and edits the footage.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0D2536;opacity:0.6">
+        <span>Role: Founder. Product, positioning, brand, pricing, sales deck and website.</span>
+        <span>&middot;</span>
+        <span>2026, currently in hands-on beta</span>
+        <span>&middot;</span>
+        <span>Verde House Productions</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px">
+        <a href="https://kowalski-site.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:inline-block;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;padding:20px 38px;background:#1768A8;color:#ffffff">See Kowalski-bot &#8594;</a>
+        <span style="font-size:12px;letter-spacing:0.04em;color:#0D2536;opacity:0.55">kowalski-site.vercel.app</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NARRATIVE -->
+  <section style="padding:64px clamp(20px,4vw,64px) 0">
+    <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+      <sc-for list="{{ narrative }}" as="block" hint-placeholder-count="2">
+        <div>
+          <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 14px">{{ block.label }}</p>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.75;opacity:0.82">{{ block.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- WHAT I DID -->
+  <section style="padding:64px clamp(20px,4vw,64px) 0">
+    <div style="max-width:800px;margin:0 auto">
+      <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 24px">What I Did</p>
+      <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #C6DDEA">
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">1</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85"><strong style="color:#0D2536;opacity:1">Find outliers:</strong> videos with <span style="color:#80BB43;font-weight:700">5&times;</span> more views than the account has followers. A small account with huge views means the idea itself works.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">2</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85"><strong style="color:#0D2536;opacity:1">Capture the hook:</strong> the on-screen text, the opening line and the visual.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">3</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85">Write your script on top of the proven reference, then check it against the reference on hook type, length, when the hook lands, and number of beats.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">4</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85"><strong style="color:#0D2536;opacity:1">Filming brief:</strong> exactly what to shoot. This is the only step the user does.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">5</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85"><strong style="color:#0D2536;opacity:1">Edit:</strong> send your footage, get it back edited to match the reference.</p>
+        </div>
+
+        <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #C6DDEA;align-items:flex-start">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#1768A8;flex-shrink:0;width:28px;line-height:1.6">6</span>
+          <p style="font-size:15px;color:#0D2536;margin:0;line-height:1.7;opacity:0.85"><strong style="color:#0D2536;opacity:1">Daily email:</strong> a nudge to post, a question to spark your own idea, and an optional idea from a real outlier, built from your own business.</p>
+        </div>
+
+      </div>
+      <p style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0D2536;opacity:0.6;margin:22px 0 0">Platforms: Instagram first, then TikTok, then YouTube Shorts.</p>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY (renders only when the gallery array has entries) -->
+  <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:64px clamp(20px,4vw,64px) 0">
+      <div style="max-width:1000px;margin:0 auto">
+        <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 24px">Product Gallery</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <sc-for list="{{ gallery }}" as="photo" hint-placeholder-count="3">
+            <div style="border:1px solid #C6DDEA;background:#ffffff;overflow:hidden">
+              <img decoding="async" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" style="width:100%;height:auto;display:block">
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- MARKETING & GO TO MARKET -->
+  <section style="padding:64px clamp(20px,4vw,64px) 0">
+    <div style="max-width:1000px;margin:0 auto">
+
+      <div style="background:#ffffff;border:1px solid #C6DDEA;padding:clamp(24px,4vw,44px)">
+        <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 10px">Marketing &amp; Go-to-Market</p>
+        <p style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.25;color:#0D2536;margin:0 0 6px;text-transform:uppercase">Start every video from one that's already working.</p>
+        <p style="font-size:14px;color:#0D2536;opacity:0.7;margin:0 0 32px;line-height:1.7">Set directly against generic AI scripts: ChatGPT writes from nothing, Kowalski starts from a video that already outperformed.</p>
+
+        <div class="kw-gtm">
+
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Brand System</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">A penguin mascot that reads at icon size, a calm, numbers-first voice (no "revolutionary", no hype; every claim carries a number), and a restrained blue palette.</p>
+          </div>
+
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Pricing Strategy</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">One-time purchase, no subscription. $250 list, $99 launch price. Customers pay their own AI usage, so there's no recurring markup.</p>
+          </div>
+
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Sales Motion</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">A 15-slide sales deck built around a live demo run on the prospect's own niche, ending in a 20-minute setup call where Kowalski is installed over screen share.</p>
+          </div>
+
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Beta Program</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Hands-on beta limited to the first 10&ndash;20 customers, each set up personally by me.</p>
+          </div>
+
+          <div>
+            <p style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 8px">Channel</p>
+            <p style="font-size:14px;color:#0D2536;opacity:0.8;margin:0;line-height:1.7">Landing site with Stripe checkout and booking.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section style="padding:64px clamp(20px,4vw,64px) 80px">
+    <div style="max-width:1000px;margin:0 auto;background:#ffffff;border:1px solid #C6DDEA;padding:clamp(30px,4vw,52px);text-align:center">
+      <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#1768A8;font-weight:600;margin:0 0 14px">Kowalski-bot</p>
+      <p style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);text-transform:uppercase;line-height:1.1;color:#0D2536;margin:0 0 12px">Never wonder what to film again.</p>
+      <p style="font-size:14px;color:#0D2536;opacity:0.7;margin:0 0 30px;line-height:1.7">An AI video agent on Telegram, currently in hands-on beta.</p>
+      <a href="https://kowalski-site.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:inline-block;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;padding:20px 38px;background:#1768A8;color:#ffffff">See Kowalski-bot &#8594;</a>
+      <p style="font-size:12px;letter-spacing:0.04em;color:#0D2536;opacity:0.55;margin:18px 0 0">kowalski-site.vercel.app</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer style="padding:60px clamp(20px,4vw,64px);border-top:1px solid #1e1e1e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <a href="index.html#campaigns" style="display:inline-block;padding:15px 8px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,242,240,0.6);font-weight:600;">&#8592; All Case Studies</a>
+    <a href="Verde-House.html" style="display:inline-block;padding:15px 8px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#00cc00;font-weight:600">Next: Verde House &#8594;</a>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  narrative = [
+    {
+      label: "The Problem",
+      body: "Posting every week is how small businesses and creators grow. Knowing what to post is the hard part. Owners scroll three apps for ideas and still guess. ChatGPT scripts sound like everyone else's. Research eats the time that should go to filming, so posting slips.",
+    },
+    {
+      label: "The Insight",
+      body: "I've made content for 10 years, for myself, for clients and on other people's videos. The videos that worked almost always started from a format that was already working. Finding those formats by hand took me about 7 hours a week. So I built the tool I needed.",
+    },
+  ];
+
+  // PHOTO GALLERY
+  // Add photos by appending entries to this array. The section stays hidden
+  // until there is at least one entry. Image files live in public/kowalski/.
+  // Format: { src: "public/kowalski/<filename>", alt: "<what the photo shows>" }
+  // Example:
+  //   { src: "public/kowalski/telegram-chat.jpg", alt: "Kowalski's Telegram thread mid-edit" },
+  gallery = [];
+
+  renderVals() {
+    return { narrative: this.narrative, gallery: this.gallery, hasGallery: this.gallery.length > 0 };
+  }
+}
+</script>
+</body>
+</html>
