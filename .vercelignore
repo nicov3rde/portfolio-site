@@ -1,0 +1,9 @@
+# Local-only artifacts, never part of the deployed site.
+scratch
+node_modules
+.git
+.vercel
+uploads
+public/_originals
+public/gallery/_originals
+*.log
