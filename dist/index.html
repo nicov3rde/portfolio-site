@@ -991,6 +991,42 @@ class Component extends DCLogic {
       return window.__igEmbedPromise;
     }
 
+    // Reels: swap each facade for the real embed as it approaches the viewport, so
+    // nothing needs clicking and only the reels you can see ever load.
+    function upgradeReel(el) {
+      if (!el || el.dataset.upgraded) return;
+      el.dataset.upgraded = "1";
+      var btn = el.querySelector("[data-ig-embed]");
+      var url = btn ? btn.getAttribute("data-ig-embed") : el.getAttribute("data-ig-embed");
+      if (!url) return;
+      var holder = document.createElement("div");
+      holder.style.width = "100%";
+      holder.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" style="width:100%;margin:0"></blockquote>';
+      el.replaceWith(holder);
+      loadInstagramScript().then(function () {
+        if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+      }).catch(function () {
+        holder.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;width:100%;min-height:320px;align-items:center;justify-content:center;color:#00cc00;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Watch on Instagram</a>';
+      });
+    }
+
+    var reelIO = null;
+    function watchReels() {
+      var facades = document.querySelectorAll(".reel-facade:not([data-upgraded])");
+      if (!facades.length) return;
+      if (!("IntersectionObserver" in window)) { facades.forEach(upgradeReel); return; }
+      if (!reelIO) {
+        reelIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { reelIO.unobserve(en.target); upgradeReel(en.target); } });
+        }, { rootMargin: "600px 0px" });
+      }
+      facades.forEach(function (f) { reelIO.observe(f); });
+    }
+    function boot() { watchReels(); setTimeout(watchReels, 600); setTimeout(watchReels, 2000); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+    // The template runtime re-renders the section after load, so re-attach on scroll too.
+    window.addEventListener("scroll", function () { watchReels(); }, { passive: true });
+
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -998,16 +1034,7 @@ class Component extends DCLogic {
       var ig = t.closest("[data-ig-embed]");
       if (ig) {
         e.preventDefault();
-        var url = ig.getAttribute("data-ig-embed");
-        var wrap = ig.parentElement;
-        wrap.style.aspectRatio = "auto";
-        wrap.style.minHeight = "620px";
-        wrap.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" style="width:100%;margin:0"></blockquote>';
-        loadInstagramScript().then(function () {
-          if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-        }).catch(function () {
-          wrap.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;width:100%;min-height:120px;align-items:center;justify-content:center;color:#00cc00;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Watch on Instagram</a>';
-        });
+        upgradeReel(ig.closest(".reel-facade") || ig.parentElement);
         return;
       }
 
@@ -1112,36 +1139,44 @@ class Component extends DCLogic {
         <div data-dc-tpl="469" class="gal-crawl-track">
           <div data-dc-tpl="470" class="gal-crawl-half">
             
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Three friends posing for a fisheye-lens photo outdoors on a college campus lawn">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-1.webp" alt="Three friends posing for a fisheye-lens photo outdoors on a college campus lawn" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Photograph of a shirtless man with long dark hair standing among dense bamboo, lit by low green light">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-18.webp" alt="Photograph of a shirtless man with long dark hair standing among dense bamboo, lit by low green light" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Painting of nine friends posed together on a green hillside, linked by a dotted yellow line and scattered with colorful orbs">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-12.webp" alt="Painting of nine friends posed together on a green hillside, linked by a dotted yellow line and scattered with colorful orbs" width="541" height="400" loading="lazy" decoding="async">
-              </a>
-            
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A bird flying over the red rock hoodoos of Bryce Canyon National Park">
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-9.webp" alt="A bird flying over the red rock hoodoos of Bryce Canyon National Park" width="267" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A weathered Union St. sign in front of abandoned wooden buildings in a ghost town">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-11.webp" alt="A weathered Union St. sign in front of abandoned wooden buildings in a ghost town" width="600" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A person in a plaid jacket walking through a grassy meadow toward pine trees and mountains at dusk">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-10.webp" alt="A person in a plaid jacket walking through a grassy meadow toward pine trees and mountains at dusk" width="267" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A trellised garden with red autumn vines and stone steps, framed through an arched cutout in a wall">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-5.webp" alt="A trellised garden with red autumn vines and stone steps, framed through an arched cutout in a wall" width="600" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A woman sitting in a doorway decorated with doll figures, surrounded by potted cacti">
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-4.webp" alt="A woman sitting in a doorway decorated with doll figures, surrounded by potted cacti" width="600" height="400" loading="lazy" decoding="async">
               </a>
             
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Model walking a fashion runway in a white ribbed dress, pearl necklace, and mint green fur coat">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-3.webp" alt="Model walking a fashion runway in a white ribbed dress, pearl necklace, and mint green fur coat" width="225" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Photograph of a densely packed antique shop display of brass, ceramics and framed prints, with a WELCOME ON BOARD life ring at the top">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-14.webp" alt="Photograph of a densely packed antique shop display of brass, ceramics and framed prints, with a WELCOME ON BOARD life ring at the top" width="266" height="400" loading="lazy" decoding="async">
-              </a>
-            
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Black-and-white portrait of a smiling chef behind a restaurant kitchen counter">
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-6.webp" alt="Black-and-white portrait of a smiling chef behind a restaurant kitchen counter" width="419" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Three friends posing for a fisheye-lens photo outdoors on a college campus lawn">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-1.webp" alt="Three friends posing for a fisheye-lens photo outdoors on a college campus lawn" width="600" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Acrylic painting of a snow-capped mountain reflected in a lake at sunset, framed by pine trees">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-2.webp" alt="Acrylic painting of a snow-capped mountain reflected in a lake at sunset, framed by pine trees" width="516" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Painting of nine friends posed together on a green hillside, linked by a dotted yellow line and scattered with colorful orbs">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-12.webp" alt="Painting of nine friends posed together on a green hillside, linked by a dotted yellow line and scattered with colorful orbs" width="541" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Model walking a fashion runway in a white ribbed dress, pearl necklace, and mint green fur coat">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-3.webp" alt="Model walking a fashion runway in a white ribbed dress, pearl necklace, and mint green fur coat" width="225" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A hillside field of colorful wildflowers overlooking a forested mountain valley">
@@ -1152,32 +1187,24 @@ class Component extends DCLogic {
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-16.webp" alt="Painted close-up portrait of a person with spiky dark hair and lip piercings, rendered in yellow and green tones against blue-grey" width="319" height="400" loading="lazy" decoding="async">
               </a>
             
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A weathered Union St. sign in front of abandoned wooden buildings in a ghost town">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-11.webp" alt="A weathered Union St. sign in front of abandoned wooden buildings in a ghost town" width="600" height="400" loading="lazy" decoding="async">
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Photograph of a shirtless man with long dark hair standing among dense bamboo, lit by low green light">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-18.webp" alt="Photograph of a shirtless man with long dark hair standing among dense bamboo, lit by low green light" width="600" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Oil portrait of a young person with dark shaggy hair, brow and lip piercings, lit by warm light against deep black shadow">
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-15.webp" alt="Oil portrait of a young person with dark shaggy hair, brow and lip piercings, lit by warm light against deep black shadow" width="319" height="400" loading="lazy" decoding="async">
               </a>
             
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Acrylic painting of a snow-capped mountain reflected in a lake at sunset, framed by pine trees">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-2.webp" alt="Acrylic painting of a snow-capped mountain reflected in a lake at sunset, framed by pine trees" width="516" height="400" loading="lazy" decoding="async">
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Impressionistic painting of a sunlit park, a small figure seated at the base of a large tree with dappled green light">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-17.webp" alt="Impressionistic painting of a sunlit park, a small figure seated at the base of a large tree with dappled green light" width="400" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Photograph of a densely packed antique shop display of brass, ceramics and framed prints, with a WELCOME ON BOARD life ring at the top">
+                <img data-dc-tpl="473" src="public/gallery/thumbs/new-14.webp" alt="Photograph of a densely packed antique shop display of brass, ceramics and framed prints, with a WELCOME ON BOARD life ring at the top" width="266" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Photograph of a pink and purple graffiti piece on a weathered concrete wall, with a spray can standing in the dirt below">
                 <img data-dc-tpl="473" src="public/gallery/thumbs/new-13.webp" alt="Photograph of a pink and purple graffiti piece on a weathered concrete wall, with a spray can standing in the dirt below" width="534" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A trellised garden with red autumn vines and stone steps, framed through an arched cutout in a wall">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-5.webp" alt="A trellised garden with red autumn vines and stone steps, framed through an arched cutout in a wall" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="A person in a plaid jacket walking through a grassy meadow toward pine trees and mountains at dusk">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-10.webp" alt="A person in a plaid jacket walking through a grassy meadow toward pine trees and mountains at dusk" width="267" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Impressionistic painting of a sunlit park, a small figure seated at the base of a large tree with dappled green light">
-                <img data-dc-tpl="473" src="public/gallery/thumbs/new-17.webp" alt="Impressionistic painting of a sunlit park, a small figure seated at the base of a large tree with dappled green light" width="400" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="472" class="gal-crawl-item" href="Gallery.html" aria-label="Colorful painting of a stylized dragon with swirling green, red, and orange patterns">
@@ -1188,19 +1215,19 @@ class Component extends DCLogic {
           <div data-dc-tpl="474" class="gal-crawl-half" aria-hidden="true">
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-1.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-18.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-12.webp" alt="" width="541" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
                 <img data-dc-tpl="477" src="public/gallery/thumbs/new-9.webp" alt="" width="267" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-11.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-10.webp" alt="" width="267" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-5.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
@@ -1208,15 +1235,23 @@ class Component extends DCLogic {
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-3.webp" alt="" width="225" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-14.webp" alt="" width="266" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
                 <img data-dc-tpl="477" src="public/gallery/thumbs/new-6.webp" alt="" width="419" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-1.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-2.webp" alt="" width="516" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-12.webp" alt="" width="541" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-3.webp" alt="" width="225" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
@@ -1228,7 +1263,7 @@ class Component extends DCLogic {
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-11.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-18.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
@@ -1236,23 +1271,15 @@ class Component extends DCLogic {
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-2.webp" alt="" width="516" height="400" loading="lazy" decoding="async">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-17.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
+              </a>
+            
+              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
+                <img data-dc-tpl="477" src="public/gallery/thumbs/new-14.webp" alt="" width="266" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
                 <img data-dc-tpl="477" src="public/gallery/thumbs/new-13.webp" alt="" width="534" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-5.webp" alt="" width="600" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-10.webp" alt="" width="267" height="400" loading="lazy" decoding="async">
-              </a>
-            
-              <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">
-                <img data-dc-tpl="477" src="public/gallery/thumbs/new-17.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
               </a>
             
               <a data-dc-tpl="476" class="gal-crawl-item" href="Gallery.html" tabindex="-1" aria-hidden="true">

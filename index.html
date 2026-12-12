@@ -991,6 +991,42 @@ class Component extends DCLogic {
       return window.__igEmbedPromise;
     }
 
+    // Reels: swap each facade for the real embed as it approaches the viewport, so
+    // nothing needs clicking and only the reels you can see ever load.
+    function upgradeReel(el) {
+      if (!el || el.dataset.upgraded) return;
+      el.dataset.upgraded = "1";
+      var btn = el.querySelector("[data-ig-embed]");
+      var url = btn ? btn.getAttribute("data-ig-embed") : el.getAttribute("data-ig-embed");
+      if (!url) return;
+      var holder = document.createElement("div");
+      holder.style.width = "100%";
+      holder.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" style="width:100%;margin:0"></blockquote>';
+      el.replaceWith(holder);
+      loadInstagramScript().then(function () {
+        if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+      }).catch(function () {
+        holder.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;width:100%;min-height:320px;align-items:center;justify-content:center;color:#00cc00;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Watch on Instagram</a>';
+      });
+    }
+
+    var reelIO = null;
+    function watchReels() {
+      var facades = document.querySelectorAll(".reel-facade:not([data-upgraded])");
+      if (!facades.length) return;
+      if (!("IntersectionObserver" in window)) { facades.forEach(upgradeReel); return; }
+      if (!reelIO) {
+        reelIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { reelIO.unobserve(en.target); upgradeReel(en.target); } });
+        }, { rootMargin: "600px 0px" });
+      }
+      facades.forEach(function (f) { reelIO.observe(f); });
+    }
+    function boot() { watchReels(); setTimeout(watchReels, 600); setTimeout(watchReels, 2000); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+    // The template runtime re-renders the section after load, so re-attach on scroll too.
+    window.addEventListener("scroll", function () { watchReels(); }, { passive: true });
+
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -998,16 +1034,7 @@ class Component extends DCLogic {
       var ig = t.closest("[data-ig-embed]");
       if (ig) {
         e.preventDefault();
-        var url = ig.getAttribute("data-ig-embed");
-        var wrap = ig.parentElement;
-        wrap.style.aspectRatio = "auto";
-        wrap.style.minHeight = "620px";
-        wrap.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" style="width:100%;margin:0"></blockquote>';
-        loadInstagramScript().then(function () {
-          if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-        }).catch(function () {
-          wrap.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener" style="display:flex;width:100%;min-height:120px;align-items:center;justify-content:center;color:#00cc00;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Watch on Instagram</a>';
-        });
+        upgradeReel(ig.closest(".reel-facade") || ig.parentElement);
         return;
       }
 
